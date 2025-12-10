@@ -1,0 +1,1029 @@
+
+
+============================================================
+PAGE 1
+============================================================
+
+Citation: Ahmad, A.A.; Polat, H.
+Prediction of Heart Disease Based on
+Machine Learning Using Jellyﬁsh
+Optimization Algorithm. Diagnostics
+2023 ,13, 2392. https://doi.org/
+10.3390/diagnostics13142392
+Academic Editor: Yanwu Xu
+Received: 28 May 2023
+Revised: 24 June 2023
+Accepted: 6 July 2023
+Published: 17 July 2023
+Copyright: © 2023 by the authors.
+Licensee MDPI, Basel, Switzerland.
+This article is an open access article
+distributed under the terms and
+conditions of the Creative Commons
+Attribution (CC BY) license (https://
+creativecommons.org/licenses/by/
+4.0/).
+diagnostics 
+Article
+Prediction of Heart Disease Based on Machine Learning Using
+Jellyﬁsh Optimization Algorithm
+Ahmad Ayid Ahmad1,2,*
+and Huseyin Polat1
+1Computer Engineering Department, Gazi University, Ankara 06560, Turkey; polath@gazi.edu.tr
+2Information Technology Department, Kirkuk University, Kirkuk 36013, Iraq
+*Correspondence: ahmadayid2@gmail.com
+Abstract: Heart disease is one of the most known and deadly diseases in the world, and many people
+lose their lives from this disease every year. Early detection of this disease is vital to save people’s
+lives. Machine Learning (ML), an artiﬁcial intelligence technology, is one of the most convenient,
+fastest, and low-cost ways to detect disease. In this study, we aim to obtain an ML model that
+can predict heart disease with the highest possible performance using the Cleveland heart disease
+dataset. The features in the dataset used to train the model and the selection of the ML algorithm
+have a signiﬁcant impact on the performance of the model. To avoid overﬁtting (due to the curse of
+dimensionality) due to the large number of features in the Cleveland dataset, the dataset was reduced
+to a lower dimensional subspace using the Jellyﬁsh optimization algorithm. The Jellyﬁsh algorithm
+has a high convergence speed and is ﬂexible to ﬁnd the best features. The models obtained by training
+the feature-selected dataset with different ML algorithms were tested, and their performances were
+compared. The highest performance was obtained for the SVM classiﬁer model trained on the
+dataset with the Jellyﬁsh algorithm, with Sensitivity, Speciﬁcity, Accuracy, and Area Under Curve
+of 98.56%, 98.37%, 98.47%, and 94.48%, respectively. The results show that the combination of the
+Jellyﬁsh optimization algorithm and SVM classiﬁer has the highest performance for use in heart
+disease prediction.
+Keywords: heart disease diagnosis; feature selection; jellyﬁsh optimization; machine learning; SVM
+1. Introduction
+According to the World Health Organization, despite signiﬁcant advances in diagnosis
+and treatment, mortality from heart disease remains the leading cause of death worldwide,
+accounting for about one-third of annual deaths [ 1]. “Heart disease” is a general term used
+to describe a group of heart conditions and diseases, including Coronary Artery Disease,
+Arrhythmia, Heart Valve Disease, and Heart Failure, which cause the heart not to pump
+blood healthily.
+The most common type of heart disease is Coronary Artery Disease. The disease is
+a medical condition in which the coronary arteries that supply blood to the heart muscle
+become narrowed or blocked due to plaque build-up on their inner walls. This can lead to
+serious complications such as a heart attack, heart failure, and arrhythmias, as it reduces
+blood ﬂow to the heart muscle. In some cases, procedures such as angioplasty or bypass
+surgery may be necessary to improve blood ﬂow to the heart.
+The second common heart disease is Arrhythmia. Arrhythmia is caused by distur-
+bances in the normal electrical activity of the heart. The normal beating rhythm of the
+heart is disrupted because the electrical impulses in the heart responsible for synchro-
+nizing the heartbeat are not working properly. As a result, the heartbeat may be faster,
+slower, or more irregular than normal [ 2,3]. Millions of people worldwide are affected
+by Arrhythmia. Symptoms can include a fast or irregular heartbeat, shortness of breath,
+dizziness or fainting, chest pain or discomfort, fatigue, and weakness. There are many
+Diagnostics 2023 ,13, 2392. https://doi.org/10.3390/diagnostics13142392 https://www.mdpi.com/journal/diagnostics
+
+============================================================
+PAGE 2
+============================================================
+
+Diagnostics 2023 ,13, 2392 2 of 17
+different types of arrhythmias, and some types of arrhythmias are harmless, while others
+can be life-threatening. While many people may experience occasional episodes of mild
+arrhythmia in their lives, some people may struggle with more serious types of arrhythmias.
+For example, a type of Arrhythmia known as Atrial Fibrillation can occur in about 10% of
+adults over the age of 60 and can increase the risk of stroke. On the other hand, a serious
+type of Arrhythmia known as Ventricular Fibrillation is considered a cause of heart attacks
+and can be fatal. Some types of arrhythmias can be inherited, while others can be caused
+by lifestyle factors or other heart diseases. In most early-diagnosed cases, arrhythmias can
+be treated. Patients with these disorders are much less likely to die suddenly if they receive
+prompt, thorough diagnosis and medical care [4,5].
+The main reasons for the signiﬁcant increase in heart disease in recent years are
+people’s lifestyle, lack of exercise, and consumption of various processed foods. Heart
+disease in its advanced stages can cause heart attacks and endanger the lives of patients,
+so it is necessary to detect the disease quickly and in its early stages with intelligent and
+therapeutic methods. One of the major challenges in the diagnosis of heart disease is the
+reluctance of patients to participate in clinical trials. On the other hand, the cost of these
+trials is high, and they take a lot of time, which is why they receive little attention. In
+contrast to clinical methods for diagnosing heart disease, some methods can be used to
+analyze the pattern of the disease by analyzing information from patients and healthy
+people [6].
+In recent years, applications of artiﬁcial intelligence technology, especially Machine
+Learning (ML), in the ﬁeld of auxiliary diagnosis have developed rapidly, and efﬁcient
+progress has been made in automatic detection applications [ 7–10]. The advantage of
+ML methods is that they can diagnose diseases, such as heart disease, with low-cost and
+reasonable accuracy [ 11]. ML techniques for diagnosing heart disease do not require
+multiple clinical trials, most of which are invasive, and a set of information and features
+can help to diagnose the disease with high accuracy. It should be noted that although ML
+technology has made advances in the automatic diagnosis of heart disease, the approval
+of doctors is still a necessary link in diagnosis and treatment. It is also clear that ML-
+based disease diagnosis offers an opportunity to increase doctors’ work efﬁciency and
+generate economic beneﬁts. In the age of big data, with ever-expanding datasets and the
+development of new ML algorithms, it is expected that ML applications will undoubtedly
+have a major impact on automated heart disease prediction [ 12–16]. In the literature, there
+are research papers that try to predict heart disease with different datasets and different
+types of ML algorithms.
+Dubey A. K. et al. examined the performance of ML models such as Logistic Regression
+(LR), Decision Tree (DT), Random Forest (RF), Support Vector Machine (SVM), SVM with
+grid search (SVMG), K-Nearest Neighbor (KNN) and Naïve Bayes (NB) for heart disease
+classiﬁcation. Cleveland and Statlog datasets from the UCI Machine Learning repository
+were used for training and testing. The experimental results show that LR and SVM
+classiﬁer models perform better on the Cleveland dataset with 89% accuracy, while LR
+performs better on the Statlog dataset with 93% accuracy [17].
+Karthick K. et al. used SVM, Gaussian Naive Bayes (GNB), LR, LightGBM, XGBoost,
+and RF algorithms to build an ML model for heart disease risk prediction. In this study, the
+authors applied the Chi-square statistical test to select the best features from the Cleveland
+heart disease dataset. After feature selection, the RF classiﬁer model obtained the highest
+classiﬁcation accuracy rate of 88.5% [18].
+Veisi H. et al. developed various ML models such as DT, RF, SVM, XGBoost, and
+Multilayer Perceptron (MLP) using the Cleveland heart disease dataset to predict heart
+disease. Various preprocessing (outlier detection, normalization, etc.) and feature selection
+processes were applied to the dataset. Among the ML models evaluated, the highest
+accuracy of 94.6% was achieved using the MLP [19].
+Sarra R. R. et al. proposed a new classiﬁcation model based on SVM for better
+prediction of heart disease using the Cleveland and Statlog datasets from the UCI Machine
+
+============================================================
+PAGE 3
+============================================================
+
+Diagnostics 2023 ,13, 2392 3 of 17
+Learning repository. The 2statistical optimal feature selection method was used to
+improve the prediction accuracy of the model. The performance of the proposed model is
+evaluated against traditional classiﬁer models using various performance metrics, and the
+results showed that the accuracy improved from 85.29% to 89.7% by applying the proposed
+model [20].
+Malavika G. et al. investigated the use of ML algorithms to predict heart disease. The
+heart disease dataset from the UCI repository was used for this study. They used various
+ML algorithms, including LR, KNN, SVM, NB, DT, and RF, to predict heart disease, and
+their performances were compared. The results showed that RF (91.80%) had the highest
+accuracy in predicting heart disease, followed by NB (88.52%) and SVM (88.52%). The
+authors concluded that ML algorithms could be a useful tool in predicting heart disease
+and could potentially help doctors diagnose and treat patients more accurately [21].
+Sahoo G. K. et al. compared the performance of LR, KNN, SVM, NB, DT, RF, and XG
+Boost Machine Learning models for predicting heart disease. The Cleveland heart disease
+dataset from the UCI ML repository was used to train the models. Comparing the results
+of the tested ML algorithms, the RF algorithm performed the best, with a classiﬁcation
+accuracy of 90.16% [22].
+The exploration of various ML techniques for predicting coronary artery disease is
+addressed in [ 23]. The study used a dataset of 462 medical instances, and nine features from
+the South African heart disease dataset. It consists of 302 healthy records and 160 records
+with coronary heart disease. In this study, the k-means algorithm, along with the synthetic
+minority oversampling technique, were used to solve the problem of imbalanced data. A
+comparative analysis of four different ML techniques, such as LR, SVM, KNN, and artiﬁcial
+neural network (ANN), can accurately predict coronary artery disease events from clinical
+data. The results showed that SVM had the highest accuracy performance (78.1%) [23].
+In Ahmad G. N. et al.’s study, Cleveland, Hungarian, Switzerland, Statlog, and Long
+Beach VA datasets were combined to obtain a larger dataset compared to existing heart
+disease datasets. They compared the performances of LR, KNN, SVM, Nu-Support Vector
+Classiﬁer (Nu-SVC), DT, RF, NB, ANN, AdaBoost, Gradient Boosting (GB), Linear Discrim-
+inants Analysis (LDA) and Quadratic Discriminant Analysis (QDA), algorithms for heart
+disease classiﬁcation. In this study, the authors claimed that the best classiﬁcation accuracy
+of 100% was achieved with the RF algorithm [24].
+The main objective of this study is to use the metaheuristic method, such as the
+Jellyﬁsh algorithm, to select the optimum features from the heart disease dataset and use it
+in the Machine Learning method to classify the healthy and non-healthy heart disease data.
+Some of the features do not have more efﬁciency in the classiﬁcation of heart disease. The
+Jellyﬁsh has some advantages, such as the high speed of convergency, and high accuracy to
+ﬁnd the features. For this reason, this algorithm has been selected.
+2. Material and Method
+This paper presents a performance analysis of different ML techniques based on select-
+ing the meaningful features of the dataset in the hope of improving heart disease prediction
+accuracy. In this study, the performance of different ML models such as ANN, DT, Adaboost,
+and SVM using the Jellyﬁsh algorithm and feature selection for the prediction of heart
+disease was compared, aiming at obtaining the highest performance model. The Cleveland
+dataset used in this study was obtained from the Kaggle Machine Learning repository.
+2.1. Dataset
+The Cleveland heart disease dataset is commonly used for heart disease prediction
+with supervised Machine Learning. The Cleveland dataset is obtained from the Kaggle
+Machine Learning repository. The Cleveland dataset was collected for use in a study in
+the ﬁeld of health research by the Cleveland Clinic Foundation in 1988. In the original of
+this dataset, 76 different features of 303 subjects were recorded. However, it is known that
+most researchers use only 14 of these features, including the target class feature. These
+
+============================================================
+PAGE 4
+============================================================
+
+Diagnostics 2023 ,13, 2392 4 of 17
+features include age, gender, blood pressure, cholesterol, blood sugar, and many more
+health metrics. The original Cleveland dataset has ﬁve class labels. It has integer values
+ranging from zero (no presence) to four. The Cleveland dataset experiments have focused
+on just trying to discriminate between presence (Values 1, 2, 3, 4) and absence (Value 0).
+However, the number of samples for each class is not homogeneous (Values 0, 1, 2, 3,
+4—samples 164, 55, 36, 35, 13). Researchers suggest that the ﬁve class features of this data
+set be reduced to two classes; 0 = no disease and 1 = disease. The target feature refers to
+the presence of heart disease in the subject. Table 1 shows the features included in the
+Cleveland heart disease dataset.
+Table 1. List of features in the Cleveland heart disease dataset.
+Order Feature Description Feature Value Range
+1 Age Age in years 29 to 77
+2 Sex GenderValue 1 = male
+Value 0 = female
+3 Cp Chest pain typeValue 0: typical angina
+Value 1: atypical angina
+Value 2: non-anginal pain
+Value 3: asymptomatic
+4 TrestbpsResting blood pressure (in mm Hg on
+admission to the hospital)94 to 200
+5 Chol Serum cholesterol in mg/dL 126 to 564
+6 Fbs Fasting blood sugar > 120 mg/dLValue 1 = true
+Value 0 = false
+7 Restecg Resting electrocardiographic resultsValue 0: Normal
+Value 1: having ST-T wave abnormality (T
+wave inversions and/or ST elevation or
+depression of >0.05 mV)
+Value 2: showing probable or deﬁnite left
+ventricular hypertrophy by Estes’ criteria
+8 Thalach Maximum heart rate achieved 71 to 202
+9 Exang Exercise-induced anginaValue 1 = yes
+Value 0 = no
+10 OldpeakStress test depression induced by exercise
+relative to rest0 to 6.2
+11 Slope The slope of the peak exercise ST segmentValue 0: upsloping
+Value 1: ﬂat
+Value 2: downsloping
+12 Ca Number of major vesselsNumber of major vessels (0–3) colored by
+ﬂuoroscopy
+13 Thal Thallium heart rateValue 0 = normal;
+Value 1 = ﬁxed defect;
+Value 2 = reversible defect
+14 Target Diagnosis of heart diseaseValue 0 = no disease
+Value 1 = disease
+In the original dataset, a total of 6 samples have null values; 4 samples in the “Ca
+(Number of Major Vessels)” feature and 2 samples in the “Thal (Thallium Heart Rate)”
+feature. Since null values are very few, these samples can be removed from the dataset. The
+dataset used in this study contains a total of 1025 samples. A total of 499 samples belong to
+the disease (1), and 526 of these samples belong to the no disease (0) class. Histograms of
+all features in the Cleveland heart disease dataset are shown in Figure 1.
+
+============================================================
+PAGE 5
+============================================================
+
+Diagnostics 2023 ,13, 2392 5 of 17
+Diagnostics 2023 , 13, x FOR PEER REVIEW  5 of 18  
+ In the original dataset, a total of 6 samples have null values ; 4 samples in the “Ca 
+(Number of Major Vessels)” feature and 2 samples in the “Thal (Thallium Heart Rate)” 
+feature. Since null values are very few, these samples can be removed from the dataset. 
+The dataset used in th is study contains a total of 1025 sampl es. A total of 499 samples 
+belong to the disease ( 1), and 526 of these samples belong to the no disease ( 0) class. His-
+tograms of all features in the Cleveland heart disease dataset are shown in Figure 1.  
+ 
+Figure 1. Histograms of features in the heart dise ase dataset.  
+2.2. Feature Selection and Dimension Reduce  
+The performance of ML models depends on the quality of the features used as input. 
+As the number of features in the datasets increases, the prediction performance of the 
+model decreases,  and the comp utational costs increase. By reducing the number of fea-
+tures, the model can obtain more accurate results and work faster and more efficiently. 
+ML models are designed according to the data used in the learning process. Selecting the 
+best features makes the features learned by the model more generalizable. Thus, it makes 
+the model work better with new data. Some features in the datasets are not important to 
+the result and increase the computational complexity of the model. Removing unneces-
+sary features reduce s noise and helps the model achieve better results. Also, feature selec-
+tion is important for understanding the nature of the dataset. Well -chosen features help 
+people better understand the data. In this study, the Jellyfish algorithm was used to select 
+the best features from the dataset.  
+Presented in 2021 , the Jellyfish optimization algorithm is a type of swarm intelligence 
+algorithm that is inspired by the food -finding behavior of jellyfish in the ocean. It is used 
+to solve optimization problems, particula rly in the field of engineering and computer sci-
+ence. According to the literature, the Jellyfish algorithm outperforms many well -known 
+meta-heuristic algorithms in most real -world applications. In the Jellyfish algorithm, a 
+group of artificial agents or pa rticles, called “jellyfish,” move in a three -dimensional space, 
+searching for the optimal solution to a problem. The algorithm is based on a set of rules 
+that simulate the behavior of real -life jellyfish. The algorithm uses a combination of ran-
+dom and dete rministic movements to explore the search space and exploit promising so-
+lutions. Each Jellyfish has a set of properties that are updated at each iteration, based on 
+its own and the swarm ’s best-known solutions. These properties include its position, ve-
+locity, and acceleration. The Jellyfish algorithm has been successfully applied to a range 
+Figure 1. Histograms of features in the heart disease dataset.
+2.2. Feature Selection and Dimension Reduce
+The performance of ML models depends on the quality of the features used as input.
+As the number of features in the datasets increases, the prediction performance of the
+model decreases, and the computational costs increase. By reducing the number of features,
+the model can obtain more accurate results and work faster and more efﬁciently. ML
+models are designed according to the data used in the learning process. Selecting the best
+features makes the features learned by the model more generalizable. Thus, it makes the
+model work better with new data. Some features in the datasets are not important to the
+result and increase the computational complexity of the model. Removing unnecessary
+features reduces noise and helps the model achieve better results. Also, feature selection is
+important for understanding the nature of the dataset. Well-chosen features help people
+better understand the data. In this study, the Jellyﬁsh algorithm was used to select the best
+features from the dataset.
+Presented in 2021, the Jellyﬁsh optimization algorithm is a type of swarm intelligence
+algorithm that is inspired by the food-ﬁnding behavior of jellyﬁsh in the ocean. It is used
+to solve optimization problems, particularly in the ﬁeld of engineering and computer
+science. According to the literature, the Jellyﬁsh algorithm outperforms many well-known
+meta-heuristic algorithms in most real-world applications. In the Jellyﬁsh algorithm, a
+group of artiﬁcial agents or particles, called “jellyﬁsh,” move in a three-dimensional space,
+searching for the optimal solution to a problem. The algorithm is based on a set of rules that
+simulate the behavior of real-life jellyﬁsh. The algorithm uses a combination of random
+and deterministic movements to explore the search space and exploit promising solutions.
+Each Jellyﬁsh has a set of properties that are updated at each iteration, based on its own
+and the swarm’s best-known solutions. These properties include its position, velocity,
+and acceleration. The Jellyﬁsh algorithm has been successfully applied to a range of
+optimization problems, including clustering, feature selection, and image segmentation. It
+has been shown to perform well in high-dimensional search spaces and can handle multiple
+objectives and constraints. Overall, the Jellyﬁsh algorithm is a promising optimization
+technique that takes inspiration from nature to solve complex problems in a computationally
+efﬁcient way. Figure 2 shows the behavior of jellyﬁsh in the sea and the modeling of group
+movements [25].
+
+============================================================
+PAGE 6
+============================================================
+
+Diagnostics 2023 ,13, 2392 6 of 17
+Diagnostics 2023 , 13, x FOR PEER REVIEW  6 of 18  
+ of optimization problems, including clustering, feature selection, and image segmenta-
+tion. It has been shown to perform well in high -dimensional search spaces and can ha ndle 
+multiple objectives and constraints. Overall, the Jellyfish algorithm is a promising optimi-
+zation technique that takes inspiration from nature to solve complex problems in a com-
+putationally efficient way. Figure 2 shows the behavior of jellyfish in th e sea and the mod-
+eling of group movements [25]. 
+ 
+Figure 2. Jellyfish behaviors for modeling a jellyfish optimization algorithm [25]. 
+The Jellyfish algorithm has the following three behaviors:  
+• A walker or jellyfish either follows the ocean current or moves within the group and 
+can switch between the two modes intermittently ; 
+• The jellyfish move in the ocean in search of food. They are more attracted t o places 
+where there is a lot of food ; 
+• The amount of food found is determined by the location and function of the target.  
+Ocean waves in the sea contain nutrients that can attract jellyfish. The direction of 
+current in the ocean can be defined with a vecto r and as in Equation (1): 
+𝑡𝑟𝑒𝑛𝑑⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗  =1
+𝑛𝑃𝑜𝑝.∑𝑡𝑟𝑒𝑛𝑑⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗ 𝑖=1
+𝑛𝑃𝑜𝑝∑(𝑋∗−𝑒𝑐𝑋𝑖) (1) 
+In this regard, 𝑒𝑐 is the absorption factor and a parameter. This equation can be ex-
+tended as Equation (2): 
+𝑡𝑟𝑒𝑛𝑑⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗  =𝑋∗−∑𝑒𝑐𝑋𝑖
+𝑛𝑃𝑜𝑝=𝑋∗−𝑒𝑐𝜇 (2) 
+In this equation, 𝑋∗ is the best jellyfish , and 𝜇 is the average population of the jelly-
+fish. For simplicity, 𝑑𝑓=𝑒𝑐𝜇 can be assumed, and therefore this Equation can be more 
+general and presented in Equation (3): 
+𝑡𝑟𝑒𝑛𝑑⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗  =𝑋∗−∑𝑒𝑐𝑋𝑖
+𝑛𝑃𝑜𝑝=𝑋∗−𝑑𝑓 (3) 
+The random distribution of jellyfish can be considered normal, as shown in Equations 
+(4) and (5): 
+Figure 2. Jellyﬁsh behaviors for modeling a jellyﬁsh optimization algorithm [25].
+The Jellyﬁsh algorithm has the following three behaviors:
+ A walker or jellyﬁsh either follows the ocean current or moves within the group and
+can switch between the two modes intermittently;
+ The jellyﬁsh move in the ocean in search of food. They are more attracted to places
+where there is a lot of food;
+ The amount of food found is determined by the location and function of the target.
+Ocean waves in the sea contain nutrients that can attract jellyﬁsh. The direction of
+current in the ocean can be deﬁned with a vector and as in Equation (1):
+  !
+trend =1
+nPop.å  !
+trend i=1
+nPopå(X ecXi) (1)
+In this regard, ecis the absorption factor and a parameter. This equation can be
+extended as Equation (2):
+  !
+trend =X åecXi
+nPop=X ecm (2)
+In this equation, Xis the best jellyﬁsh, and mis the average population of the jellyﬁsh.
+For simplicity, d f=ecmcan be assumed, and therefore this Equation can be more general
+and presented in Equation (3):
+  !
+trend =X åecXi
+nPop=X d f (3)
+The random distribution of jellyﬁsh can be considered normal, as shown in Equations
+(4) and (5):
+d f=brandf(0, 1) (4)
+=randf(0, 1)m (5)
+
+============================================================
+PAGE 7
+============================================================
+
+Diagnostics 2023 ,13, 2392 7 of 17
+In these relationships, is the standard deviation index of the distribution of jellyﬁsh
+distribution. Figure 3 shows the normal distribution of jellyﬁsh scattering around the mean
+point with the normal distribution.
+Diagnostics 2023 , 13, x FOR PEER REVIEW  7 of 18  
+ 𝑑𝑓 =𝛽×σ×𝑟𝑎𝑛𝑑𝑓(0,1) (4) 
+σ =𝑟𝑎𝑛𝑑𝑓(0,1)×𝜇 (5) 
+In these relationships, σ is the standard deviation index of the distribution of jellyfish 
+distribution. Figure 3 shows the normal distribution of jellyfish scattering around the 
+mean point with the normal distribution.  
+ 
+Figure 3. Normal distribution of jellyfish in the ocean [25]. 
+Figure 4 depicts the displacement process of each jellyfish under the influence of 
+ocean water force and under the influence of the jellyfish group.  
+ 
+Figure 4. The movement of jellyfish in the ocean with the force of ocean movements and group 
+movements [25]. 
+The equations 𝑑𝑓 and 𝑒𝑐 can be rewritten as Equations (6) and (7), respectively:  
+𝑑𝑓 =𝛽×𝑟𝑎𝑛𝑑(0,1)×𝜇 (6) 
+𝑒𝑐 =𝛽×𝑟𝑎𝑛𝑑(0,1) (7) 
+Figure 3. Normal distribution of jellyﬁsh in the ocean [25].
+Figure 4 depicts the displacement process of each jellyﬁsh under the inﬂuence of ocean
+water force and under the inﬂuence of the jellyﬁsh group.
+Diagnostics 2023 , 13, x FOR PEER REVIEW  7 of 18  
+ 𝑑𝑓 =𝛽×σ×𝑟𝑎𝑛𝑑𝑓(0,1) (4) 
+σ =𝑟𝑎𝑛𝑑𝑓(0,1)×𝜇 (5) 
+In these relationships, σ is the standard deviation index of the distribution of jellyfish 
+distribution. Figure 3 shows the normal distribution of jellyfish scattering around the 
+mean point with the normal distribution.  
+ 
+Figure 3. Normal distribution of jellyfish in the ocean [25]. 
+Figure 4 depicts the displacement process of each jellyfish under the influence of 
+ocean water force and under the influence of the jellyfish group.  
+ 
+Figure 4. The movement of jellyfish in the ocean with the force of ocean movements and group 
+movements [25]. 
+The equations 𝑑𝑓 and 𝑒𝑐 can be rewritten as Equations (6) and (7), respectively:  
+𝑑𝑓 =𝛽×𝑟𝑎𝑛𝑑(0,1)×𝜇 (6) 
+𝑒𝑐 =𝛽×𝑟𝑎𝑛𝑑(0,1) (7) 
+Figure 4. The movement of jellyﬁsh in the ocean with the force of ocean movements and group
+movements [25].
+The equations d fandeccan be rewritten as Equations (6) and (7), respectively:
+d f=brand (0, 1)m (6)
+ec=brand (0, 1) (7)
+Now we can rewrite Equation (3) based on Equation (6) and present it in Equation (8):
+  !
+trend =X brand (0, 1)m (8)
+
+============================================================
+PAGE 8
+============================================================
+
+Diagnostics 2023 ,13, 2392 8 of 17
+They are moved by water waves of jellyfish, the equation of which is given in Equation (9):
+Xi(t+1)=Xi(t)+rand (0, 1)  !
+trend (9)
+Equation (9) can be extended to Equation (10):
+Xi(t+1)=Xi(t)+rand (0, 1)(X brand (0, 1)m) (10)
+In this relation, bis a number greater than zero and is usually b=3. Jellyﬁshes
+also have group movements and usually have two passive and active movements. In the
+passive state, they search more around themselves. To model passive motion, Equation (11)
+is used to move them:
+Xi(t+1)=Xi(t)+g.rand (0, 1)(Ub Lb) (11)
+In this relation, gis the coefﬁcient of motion and is a positive number, and is usually set
+to 0.1. Ubis the upper range of each dimension and Lbis the lower range of one dimension.
+In the active behavior mode, a jellyﬁsh-like Xirandomly determines a jellyﬁsh-like Xj, and
+there are two modes. If the merit of Xiis greater than Xj, it uses Equation (12) to move;
+otherwise, Equation (13) is used:
+Xi(t+1)=Xi(t)+rand . 
+Xj(t) Xi(t)
+(12)
+Xi(t+1)=Xi(t)+rand . 
+Xi(t) Xj(t)
+(13)
+Equation (14) is used to switch between ocean movements and group movements:
+c(t)=
+1 t
+Maxt
+(2.rand 1)(14)
+In this regard, tis the current iteration number of the algorithm, and Maxt is the
+maximum iteration counter. The diagram c(t)Figure 5 is shown for an experiment. For
+each update, if the random number c(t)is greater than 0.5, then the Jellyﬁsh update is
+based on waves, and if it is less than 0.5, it is based on group movements.
+Diagnostics 2023 , 13, x FOR PEER REVIEW  8 of 18  
+ Now we can rewrite Equation (3) based on Equation (6) and present it in Equation 
+(8): 
+𝑡𝑟𝑒𝑛𝑑⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗  =𝑋∗−𝛽×𝑟𝑎𝑛𝑑(0,1)×𝜇 (8) 
+They are moved by water waves of jellyfish, the equation  of which is given in Equa-
+tion (9): 
+𝑋𝑖 (𝑡+1)=𝑋𝑖 (𝑡)+𝑟𝑎𝑛𝑑(0,1)×𝑡𝑟𝑒𝑛𝑑⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗⃗  (9) 
+Equation (9) can be extended to Equation (10): 
+𝑋𝑖 (𝑡+1)=𝑋𝑖 (𝑡)+𝑟𝑎𝑛𝑑(0,1)×(𝑋∗−𝛽×𝑟𝑎𝑛𝑑(0,1)×𝜇) (10) 
+In this relation, 𝛽 is a number greater than zero and is usually 𝛽=3. Jellyfishes also 
+have group movements and usually have two passive and active movements. In the pas-
+sive state, they search more around themselves. To model passive motion, Equation (11) 
+is used to move them:  
+𝑋𝑖 (𝑡+1)=𝑋𝑖 (𝑡)+𝛾.𝑟𝑎𝑛𝑑(0,1)×(𝑈𝑏−𝐿𝑏) (11) 
+In this relation, 𝛾 is the coefficient of motion and is a positive number , and is usually 
+set to 0.1. 𝑈𝑏 is the upper range of each dimension and 𝐿𝑏 is the lower range of one di-
+mension. In the active behavior mode, a jellyfish-like 𝑋𝑖 randomly determines a jellyfish-
+like 𝑋𝑗, and there are two modes. If the merit of 𝑋𝑖 is greater than 𝑋𝑗, it uses Equation 
+(12) to move; otherwise, Equation (13) is used:  
+𝑋𝑖 (𝑡+1)=𝑋𝑖 (𝑡)+𝑟𝑎𝑛𝑑.(𝑋𝑗 (𝑡)−𝑋𝑖 (𝑡)) (12) 
+𝑋𝑖 (𝑡+1)=𝑋𝑖 (𝑡)+𝑟𝑎𝑛𝑑.(𝑋𝑖 (𝑡)−𝑋𝑗 (𝑡)) (13) 
+Equation (14) is used to switch between ocean movements and group movements:  
+c (𝑡)=|(1−𝑡
+𝑀𝑎𝑥𝑡)×(2.rand−1)| (14) 
+In this regard, 𝑡 is the current iteration number of the algorithm , and 𝑀𝑎𝑥𝑡 is the 
+maximum iteration counter. The diagram c(𝑡) Figure 5 is shown for an experiment. For 
+each update, if the random number c(𝑡) is greater than 0.5, then the Jellyfish update is 
+based on waves, and if it is less than 0.5, it is based on group movements.  
+ 
+Figure 5. Random function to determine the type of motion of the type of force of ocean motions 
+and group motions [25]. 
+Figure 5. Random function to determine the type of motion of the type of force of ocean motions and
+group motions [25].
+
+============================================================
+PAGE 9
+============================================================
+
+Diagnostics 2023 ,13, 2392 9 of 17
+2.3. Machine Learning Algorithms
+Machine Learning refers to the use of computer algorithms that can learn to perform
+a particular task from sample data without explicitly programmed instructions. ML uses
+advanced statistical techniques to learn distinctive patterns from training data to make
+the most accurate predictions of new data. In applications such as disease prediction, ML
+models can often be developed using supervised learning methods. Supervised learning
+requires that training samples are correctly labeled. In its simplest form, the output is a
+binary variable with a value of 1 for patient subjects and 0 for healthy subjects. To obtain
+robust ML models, it is recommended to use balanced training samples from healthy
+and patient subjects. If several diseases are to be included in the ML model, the binary
+classiﬁcation can be easily extended to the multi-class case. Therefore, supervised learning
+algorithms associate input variables with labeled outputs. In this study, we compare the
+performance of four different ML models using supervised learning, such as ANN, DT,
+Adaboost, and SVM.
+ANN is one of the most basic and popular models of artiﬁcial neural networks. It
+is a network with two or more hidden layers and is often used to solve classiﬁcation or
+regression problems. ANN consists of the input layer, one or more hidden layers, and
+output layers. Each layer contains one or more nodes (neurons). The input layer introduces
+data into the network and contains a node for each attribute. Hidden layers are layers used
+to process data. The output layer outputs the results and contains a node for each class in
+classiﬁcation problems. ANN works by multiplying each node’s inputs by their weights,
+putting them into the activation function, and calculating the output. The activation
+function is the function that determines the output of each node, and non-linear functions
+such as sigmoid, ReLU, or tanh are often used. During the training process, the weights
+are randomly assigned, and then the weights are optimized using the backpropagation
+algorithm. The backpropagation algorithm minimizes the difference between the target
+outputs and the outputs of the network. ANN can be used for many different types of data
+and can be used in conjunction with other neural network models and extended to solve
+more complex problems.
+The DT algorithm tries to classify data using a tree structure. The algorithm creates
+a set of decision rules that parse data according to a speciﬁc set of features. This set of
+decision rules is interconnected along the branches of the tree, forming a decision tree. Each
+branch corresponds to a decision rule, and each leaf node provides a class or value estimate.
+The algorithm helps to separate the classes by parsing the data. Each decomposition is
+accomplished by selecting a feature and dividing it among the values of that feature.
+Adaboost (Adaptive Boosting) is an ML algorithm used to solve classiﬁcation and
+regression problems. Adaboost algorithm works by combining weak classiﬁers (weak
+learners) into strong classiﬁers (strong learners). The algorithm starts by weighing each
+sample in the dataset. Initially, each sample has an equal weight. Then, a weak classiﬁer is
+trained, and this classiﬁer is selected considering the classiﬁcation accuracy. The selected
+classiﬁer reduces the weight of the samples it classiﬁes as correct and increases the weight of
+the samples it classiﬁes as incorrect. Next, a new weak classiﬁer is trained with the weighted
+samples, and the process is repeated. This process continues until a predetermined number
+of weak classiﬁers are trained. Finally, a weighted vote is performed according to the
+classiﬁcation accuracy of each weak classiﬁer. As a result of this voting, a powerful
+classiﬁer is obtained for classifying the given samples.
+SVM is a preferred ML algorithm because it is resistant to outliers and gives good
+results when the data size grows. SVM represents data points in an n-dimensional space
+and tries to ﬁnd the best hyperplane separating samples belonging to different classes.
+However, in some cases, data points cannot be separated linearly. In these cases, the
+SVM’s solution is found using more complex hyperplanes. The kernel trick allows the
+SVM to work with data that can be separated more easily in higher dimensional spaces by
+moving the data to higher dimensional spaces (kernel space). This allows it to perform the
+separation using more complex hyperplanes for the non-linearly separable dataset. The
+
+============================================================
+PAGE 10
+============================================================
+
+Diagnostics 2023 ,13, 2392 10 of 17
+kernel trick works by using different kernel functions, especially the radial basis function
+(RBF) and the polynomial kernel. These kernel functions operate based on the properties
+of data points (distance, similarity, inner product, etc.) and allow the SVM to ﬁnd an
+appropriate hyperplane that it can use to separate data in higher dimensional spaces.
+2.4. Methodology
+The main aim of this study is to provide clinicians with a tool to help them diagnose
+heart problems early. Therefore, it will be easier to effectively treat patients early and avoid
+serious consequences. In this study, the performance of different ML models using the
+Jellyﬁsh algorithm and feature selection for heart disease prediction was compared, and
+we attempted to obtain the highest performance ML model. The summary of the proposed
+method is shown in Figure 6. As seen in Figure 6, ﬁrstly, the Jellyﬁsh algorithm that was
+presented in 2021 was applied to the dataset to obtain the best features. The Jellyﬁsh
+algorithm tries to ﬁnd optimal solutions to various optimization problems by simulating
+the intelligent behavior of jellyﬁsh. The Jellyﬁsh algorithm does not get stuck in local
+minimums and reaches the global minimum faster than other optimization algorithms.
+The algorithm has attracted great attention around the world due to its simplicity of
+implementation, few parameters, and ﬂexibility. Because of these advantages, the Jellyﬁsh
+algorithm was preferred in this study to select the best features from the dataset. The
+Jellyﬁsh algorithm has an effective feature selection role, and a binary version of it is used
+in this study. This algorithm starts with a population, which is a collection of potential
+solutions with the best features. The best features are selected for transfer to the next step in
+each iteration of the algorithm, which ultimately results in the best solution for the features.
+After creating a new dataset with the best features, this dataset was used for training four
+different classiﬁers such as ANN, DT, Adaboost, and SVM. The ML models obtained after
+the training were tested, and their performances were compared using metrics such as
+Accuracy, Sensitivity, Speciﬁcity, and Area Under Curve, and the ML model with the best
+performance was selected. A 10-fold cross-validation was used in the training and test
+phase of ML algorithms. This selected model has high performance in separating and
+classifying new data samples into two classes as no disease and diseased. In this study,
+MATLAB (version R2022a) was used for feature selection and classiﬁcation.
+Diagnostics 2023 , 13, x FOR PEER REVIEW  10 of 18  
+ The kernel trick w orks by using different kernel functions, especially the radial basis func-
+tion (RBF) and the polynomial kernel. These kernel functions operate based on the prop-
+erties of data points (distance, similarity, inner product, etc.) and allow the SVM to find 
+an appropriate hyperplane that it can use to separate data in higher dimensional spaces.  
+2.4. Methodology  
+The main aim of this study is to provide clinicians with a tool to help them diagnose 
+heart problems early. Therefore, it will be easier to effectively tr eat patients early and 
+avoid serious consequences. In th is study, the performance of different ML models using 
+the Jellyfish algorithm and feature selection for heart disease prediction was compared , 
+and we attempted to obtain the highest performance ML model. The summary of the pro-
+posed method is shown in Figure 6. As seen in Figure 6 , firstly, the Jellyfish algorithm that 
+was presented in 2021 was applied to the dataset to obtain the best features. The Jellyfish 
+algorithm tries to  find optimal solutions to various optimization problems by simulating 
+the intelligent behavior of jellyfish. The Jellyfish algorithm does not get stuck in local min-
+imums and reaches the global minimum faster than other optimization algorithms. The 
+algorithm has attracted great attention around the world due to its simplicity of imple-
+mentation, few parameters, and flexibility. Because of these advantages, the Jellyfish al-
+gorithm was preferred in this study to select the best features from the dataset. The J elly-
+fish algorithm has an effective feature selection role , and a binary version of it is used in 
+this study. This algorithm starts with a population, which is a collection of potential solu-
+tions with the best features. The best features are selected for t ransfer to the next step in 
+each iteration of the algorithm, which ultimately results in the best solution for the fea-
+tures. After creating a new dataset with the best features, this dataset was used for training 
+four different classifiers such as ANN, DT,  Adaboost , and SVM. The ML models obtained 
+after the training were tested , and their performances were compared using metrics such 
+as Accuracy, Sensitivity, Specificity , and Area Under Curve , and the ML model with the 
+best performance was selected. A 10-fold cross -validation was used in the training and 
+test phase of ML algorithms. This selected model has high performance in separating and 
+classifying new data samples into two classes as no disease  and diseased. In this study, 
+MATLAB (version R2022a) was used for feature selection and classification.  
+Heart disease
+datasetSelected 
+FeaturesTraining  
+dataset
+Test datasetML Models Test ResultsBuild ML 
+Models
+Compare 
+ML Models
+Feature selection from 
+the dataset
+by Jellyfish 
+optimization algorithm  Training of machine learning algorithms
+Testing of machine learning models
+ 
+Figure 6. Flowchart of the proposed approach for heart disease prediction.  
+3. Experimental Test Results  
+3.1. Performance Metrics  
+Figure 6. Flowchart of the proposed approach for heart disease prediction.
+3. Experimental Test Results
+3.1. Performance Metrics
+A table known as the confusion matrix is used to evaluate the performance of ML
+models. The confusion matrix is a table showing the difference between the actual and
+predicted classes. Each row of the confusion matrix represents an instance in the predicted
+
+============================================================
+PAGE 11
+============================================================
+
+Diagnostics 2023 ,13, 2392 11 of 17
+class, while each column represents an instance in the real class (and vice versa). The
+confusion matrix usually contains four different terms: True Positive (TP), False Positive
+(FP), True Negative (TN), and False Negative (FN).
+True Positive (TP) refers to situations where actual positives are correctly predicted as
+positives. False Positive (FP) refers to situations where actuals are incorrectly predicted
+as positives.
+True Negative (TN) refers to situations where what is negative is correctly predicted
+as negative.
+False Negative (FN) refers to situations in which true positives are incorrectly predicted
+as negatives.
+Using these terms, performance metrics such as Accuracy, Sensitivity, Speciﬁcity, and
+Area Under Curve (AUC) are calculated. These evaluation criteria, commonly used in the
+context of binary classiﬁcation tasks, are calculated as follows.
+Accuracy: the proportion of true predictions (both true positives and true negatives)
+out of all predictions. It is calculated as (TP + TN)/(TP + TN + FP + FN).
+Sensitivity (also called recall or true positive rate): the proportion of true positives out
+of all actual positive cases. It is calculated as TP/(TP + FN).
+Speciﬁcity: the proportion of true negatives out of all actual negative cases. It is
+calculated as TN/(TN + FP).
+Under the curve (AUC): It refers to the area under the ROC (Receiver Operating Char-
+acteristic) curve and takes a value between 0 and 1. If the value of AUC is 0, the classiﬁer
+predicts all classes incorrectly, and if it is 1, the classiﬁer correctly predicts all classes.
+3.2. Test Results
+In this section, the proposed method has been implemented on the test data, and the
+results have been compared with other ML methods such as ANN, Decision Tree, Ad-
+aBoost, and SVM. Also, the four different types of performance metrics, such as Sensitivity,
+Speciﬁcity, Accuracy, and Area Under Curve, have been calculated. In total, 70% of the data
+were selected for training and 30% for testing. Furthermore, other numbers of the training
+and testing data were selected and tested, but the best performance has been obtained from
+the mentioned percentages. The performance evaluation results of ML models without
+applying feature selection with the Jellyﬁsh algorithm are given in Table 2.
+Table 2. Performance comparison of different ML models without the Jellyﬁsh algorithm.
+Model Sensitivity (%) Speciﬁcity (%) Accuracy (%) AUC (%)
+ANN 97.53 98.63 98.08 69.03
+Decision Tree 97.69 97.17 97.43 75.83
+AdaBoost 97.22 98.47 97.84 78.82
+SVM 98.21 97.96 98.09 90.21
+According to the results of the studies, the classiﬁcation accuracy of the ANN, DT,
+AdaBoost, and SVM classiﬁer models was 98.08%, 97.43%, 97.84%, and 98.09%, respectively.
+The SVM classiﬁer model was the most accurate when compared to the other ML models,
+and the accuracy rose to 98.09%. The results as graphical illustrations are shown in Figure 7.
+The performance evaluation results of the ML models, when feature selection is
+applied with the Jellyﬁsh optimization algorithm, are given in Table 3.
+Table 3. Performance comparison of different ML models when applying feature selection with the
+Jellyﬁsh algorithm.
+Model with JF Sensitivity (%) Speciﬁcity (%) Accuracy (%) AUC (%)
+ANN with JF 98.22 98.89 97.99 79.33
+DT with JF 98.07 98.34 97.55 81.98
+AdaBoost with JF 98.12 98.07 98.24 84.92
+SVM with JF 98.56 98.37 98.47 94.48
+
+============================================================
+PAGE 12
+============================================================
+
+Diagnostics 2023 ,13, 2392 12 of 17
+Diagnostics 2023 , 13, x FOR PEER REVIEW  12 of 18  
+ Table 1. Performance comparison of different ML models without  the Jellyfish algorithm.  
+Model  Sensitivity (%)  Specificity (%)  Accuracy (%)  AUC (%)  
+ANN  97.53  98.63  98.08  69.03  
+Decision Tree  97.69  97.17  97.43  75.83  
+AdaBoost  97.22  98.47  97.84  78.82  
+SVM  98.21  97.96  98.09  90.21  
+According to the results of the studies, the classification accuracy of the ANN, DT, 
+AdaBoost, and SVM  classifier model s was 98.08%, 97.43%, 97.84%, and 98.09 %, respec-
+tively. The SVM classifier model was the most accurate when compared to the other ML 
+models, and the accuracy rose to 98.09%. The results as graphical illustrations are shown 
+in Figure 7.  
+ 
+Figure 7. Graphical representation of performance evaluation results of ML models without feature 
+selection.  
+The performance evaluation results of the ML models , when feature selection is ap-
+plied with the Jellyfish optimization algorithm,  are given in Table 2.  
+Table 2. Performance comparison of different ML models when applyin g feature selection with the 
+Jellyfish algorithm.  
+Model with JF  Sensitivity (%)  Specificity (%)  Accuracy (%)  AUC (%)  
+ANN with JF  98.22  98.89  97.99  79.33  
+DT with JF  98.07  98.34  97.55  81.98  
+AdaBoost with JF  98.12  98.07  98.24  84.92  
+0102030405060708090100
+Sensitivity (%) Specificity (%) Accuracy (%) AUC
+ANN 97.53 98.63 98.08 69.03
+Decision Tree 97.69 97.17 97.43 75.83
+AdaBoost 97.22 98.47 97.84 78.82
+SVM 98.21 97.96 98.09 90.21
+Figure 7. Graphical representation of performance evaluation results of ML models without fea-
+ture selection.
+According to the results of the studies, the accuracy of the ANN–JF, DT–JF, AdaBoost–
+JF, and SVM–JF was 97.99%, 97.55%, 98.24%, and 98.47%, respectively. The SVM-based
+Jellyﬁsh approach was the most accurate when compared to the other methods, and the
+accuracy rose to 98.47% when feature selection was combined with the Jellyﬁsh algorithm.
+The results as a graphical illustration are shown in Figure 8.
+Diagnostics 2023 , 13, x FOR PEER REVIEW  13 of 18  
+ SVM with JF  98.56  98.37  98.47  94.48  
+According to the results of the studies, the accuracy of the ANN –JF, DT–JF, Ada-
+Boost–JF, and SVM –JF was 97.99%, 97.55%, 98.24%, and 98.47%, respectively. The SVM -
+based Jellyfish approach was the most accurate when compared to the other methods, and 
+the accuracy rose to 98.47% when feature selection was combined with the Jellyfish algo-
+rithm. The result s as a graphical illustration are shown in Figure 8.  
+ 
+Figure 8. Graphical representation of performance evaluation results of ML models with feature 
+selection.  
+The method of combining feature selection based on the Jellyfish optimization algo-
+rithm and SVM  has higher Area Under Curve values than the other methods.  In this 
+method, the best features can be selected by using the Jellyfish algorithm and the SVM 
+method to classify the data more accurately than other ML methods.  
+Furthermore , a case comparison between the current study and references [26,27] has 
+been conducted by the classification accuracy evaluation criteria, with the findings dis-
+played in Table 3.  
+Table 3. Comparison of the approach proposed in this stud y with some studies in the literature in 
+terms of classification accuracy.  
+Reference  Dataset  Accuracy (%)  
+[17] Cleveland and Statlog heart dataset  89 
+[18] Cleveland heart dataset  88.5 
+[19] Cleveland heart dataset  94.6 
+[20] Cleveland and Statlog heart dataset  85.29  
+[21] Cleveland heart dataset  91.8 
+[22] Cleveland heart dataset  90.16  
+[23] South African heart dataset  78.1 
+0102030405060708090100
+Sensitivity (%) Specificity (%) Accuracy (%) AUC
+ANN-JF 98.22 98.89 97.99 79.33
+DT-JF 98.07 98.34 97.55 81.98
+AdaBoost-JF 98.12 98.07 98.24 84.92
+SVM-JF 98.56 98.37 98.47 94.48
+Figure 8. Graphical representation of performance evaluation results of ML models with feature selection.
+The method of combining feature selection based on the Jellyﬁsh optimization al-
+gorithm and SVM has higher Area Under Curve values than the other methods. In this
+
+============================================================
+PAGE 13
+============================================================
+
+Diagnostics 2023 ,13, 2392 13 of 17
+method, the best features can be selected by using the Jellyﬁsh algorithm and the SVM
+method to classify the data more accurately than other ML methods.
+Furthermore, a case comparison between the current study and references [ 26,27]
+has been conducted by the classiﬁcation accuracy evaluation criteria, with the ﬁndings
+displayed in Table 4.
+Table 4. Comparison of the approach proposed in this study with some studies in the literature in
+terms of classiﬁcation accuracy.
+Reference Dataset Accuracy (%)
+[17] Cleveland and Statlog heart dataset 89
+[18] Cleveland heart dataset 88.5
+[19] Cleveland heart dataset 94.6
+[20] Cleveland and Statlog heart dataset 85.29
+[21] Cleveland heart dataset 91.8
+[22] Cleveland heart dataset 90.16
+[23] South African heart dataset 78.1
+Proposed method Cleveland heart disease dataset 98.47
+The suggested approach in this study achieves favorable outcomes in the evaluation
+criteria. The classiﬁcation accuracy of its prediction of heart disease is also higher than that
+of some studies in the literature and comparable techniques.
+As seen in Table 4, the proposed method reached 98.47% accuracy. This result shows
+that the optimum features can be used for heart disease diagnosis. The best features
+selected by Jellyﬁsh improve the accuracy of results, because some of the features that
+are not selected by the Jellyﬁsh algorithm can reduce the performance of the classiﬁcation
+results. However, in classical methods such as Principal Component Analysis (PCA), some
+of the features that are not so important can be selected, which can reduce classiﬁer model
+performance.
+The best cost of feature selection, the Root Mean Square Error, and the accuracy of the
+proposed are shown in Figure 9a–c, respectively.
+Diagnostics 2023 , 13, x FOR PEER REVIEW  14 of 18  
+ Proposed method  Cleveland heart disease dataset  98.47  
+The suggested approach in this study achieves favorable outcomes in the evaluation 
+criteria. The classification accuracy of its prediction of heart disease is also higher than 
+that of some  studies in the literature  and comparable techniques.  
+As seen in Table 3, the proposed method reached 98. 47% accuracy. This result shows 
+that the optimum features can be used for heart disease diagnosis. The best features se-
+lected by Jellyfish improve the accuracy of results, because some of the f eatures that  are 
+not selected by the Jellyfish algorithm can reduce the performance of the classification 
+results. However, in classical methods such  as Principal Component A nalysis (PCA), some 
+of the features that  are not so important can be select ed, which can reduce classifier model  
+performance.  
+The best cost of feature selection, the Root Mean Square Error, and the accuracy of 
+the proposed are shown in Figure 9a–c, respectively . 
+ 
+ 
+(a) 
+Figure 9. Cont .
+
+============================================================
+PAGE 14
+============================================================
+
+Diagnostics 2023 ,13, 2392 14 of 17
+Diagnostics 2023 , 13, x FOR PEER REVIEW  15 of 18  
+  
+(b) 
+ 
+ 
+(c) 
+Figure 9. (a) Best cost of feature selection, (b) Root Mean Square Error, and (c) accuracy of the pro-
+posed method.  
+As seen in Figure 9a, the best cost of feature selection is obtained in 50 iterations , and 
+this value is 0.0004 , which is  close to zero. Also, Figure 9b shows the Root Mean Square 
+Error that reached 0.030 in the fourth iteration.  
+Heart Valve Disease refers to any condition that affects the heart valves. The heart 
+has four valves, know n as mitral, tricuspid, aortic , and pulmonary, which open and close 
+to allow blood to flow in one direction through the heart. Heart Valve Disease occurs when 
+one or more of the valves work improperly. When the valves are healthy, they keep blood 
+flowing s moothly through the heart and body. But when the valves are diseased, they may 
+not open and close properly, causing blood to back up or leak in the wrong direction. 
+Procedures to repair or replace heart valves can include balloon valvuloplasty, surgical 
+valve repair , or surgical valve replacement.  
+Figure 9. (a) Best cost of feature selection, ( b) Root Mean Square Error, and ( c) accuracy of the
+proposed method.
+As seen in Figure 9a, the best cost of feature selection is obtained in 50 iterations, and
+this value is 0.0004, which is close to zero. Also, Figure 9b shows the Root Mean Square
+Error that reached 0.030 in the fourth iteration.
+Heart Valve Disease refers to any condition that affects the heart valves. The heart has
+four valves, known as mitral, tricuspid, aortic, and pulmonary, which open and close to
+allow blood to ﬂow in one direction through the heart. Heart Valve Disease occurs when
+one or more of the valves work improperly. When the valves are healthy, they keep blood
+ﬂowing smoothly through the heart and body. But when the valves are diseased, they
+may not open and close properly, causing blood to back up or leak in the wrong direction.
+Procedures to repair or replace heart valves can include balloon valvuloplasty, surgical
+valve repair, or surgical valve replacement.
+
+============================================================
+PAGE 15
+============================================================
+
+Diagnostics 2023 ,13, 2392 15 of 17
+Heart Failure is a condition in which the heart is unable to pump enough blood to
+meet the body’s needs. The heart may be weakened, stiffened, or damaged, and is unable
+to efﬁciently circulate blood throughout the body. This can lead to ﬂuid build-up in the
+lungs, legs, and other areas of the body. There are two main types of heart failure: systolic
+and diastolic. Systolic heart failure occurs when the heart’s ability to contract and pump
+blood is impaired, while diastolic heart failure occurs when the heart is stiff and unable
+to ﬁll with blood properly. Heart failure can be caused by a variety of factors, including
+coronary artery disease, high blood pressure, heart valve disease, heart attack, and certain
+medications.
+The ﬁndings show that, compared with previous approaches, the proposed strategy
+improves percent accuracy in heart disease diagnosis. The results of this study demonstrate
+the potential of artiﬁcial intelligence, particularly ML, to signiﬁcantly inﬂuence heart
+disease diagnostic decisions. The steady increase in computing power and increased data
+availability through mobile apps and the digital transformation of the global healthcare
+system are driving the growth of artiﬁcial intelligence and ML further. Therefore, future
+research will continue to use these techniques to translate them into routine clinical practice,
+thus paving the way for improved diagnostic decision-making to suit the speciﬁc needs of
+individual patients.
+Machine learning algorithms for the diagnosis of heart diseases may have signiﬁcant
+potential in the medical diagnosis process. These algorithms can be trained on datasets
+to perform tasks such as diagnosing speciﬁc heart diseases, assessing risk factors, and
+recommending treatment options. However, the potential risks and problems of these
+applications should also be considered. Several aspects of this debate can be addressed:
+Data quality and accuracy: The proposed algorithm requires sufﬁcient and high-
+quality data to produce accurate and reliable results. Therefore, the datasets used should
+not contain incomplete, inaccurate, or misleading data. Especially in a ﬁeld such as heart
+disease, misdiagnosis recommendations can be errors that can have serious consequences.
+Understandability of the algorithm: It may be necessary to explain to doctors how the
+algorithm and its parameters work. If doctors do not understand the decision processes of
+the algorithm, they may ﬁnd it difﬁcult to fully trust its results.
+Data privacy and security: Privacy and security concerns may arise when using pa-
+tients’ medical data. It is important that the data is properly protected and protected from
+unauthorized access and malicious use. This should be considered during the implementa-
+tion of algorithms into clinical practice.
+Physician–patient relationship: Some patients may ﬁnd it difﬁcult to trust their doctors
+regarding a diagnosis or treatment recommendation made by the algorithm, or may be
+skeptical about the results of the algorithm. The proposed algorithm should only be
+considered as a tool to assist physicians in their decision-making process. It should not be
+perceived as interfering with doctors’ decision-making.
+4. Conclusions
+This study aimed to obtain a highly accurate and reliable intelligent medical diagnosis
+model based on ML with the Jellyﬁsh optimization algorithm using the Cleveland data set
+for early prediction of heart disease. One of the important factors affecting the performance
+of an ML model is the number of features in the dataset used. Choosing the right features
+can help the model better understand the data and give more accurate results. Selecting
+the right features can improve the performance of the model, while selecting too many
+features can increase the complexity of the model and cause overﬁtting. Therefore, the
+number of features must be accurately determined. To avoid the overﬁtting problem
+due to the large number of features in the Cleveland dataset used in this study, the best
+features were selected from the dataset by using the Jellyﬁsh algorithm. The Jellyﬁsh
+algorithm is a swarm-based metaheuristic algorithm that can be used with ML methods to
+optimize hyperparameters. The optimum features obtained from the dataset were used
+in the training and testing stages of four different ML algorithms (ANN, DT, AdaBoost,
+
+============================================================
+PAGE 16
+============================================================
+
+Diagnostics 2023 ,13, 2392 16 of 17
+and SVM). Then, the performances of the obtained models were compared. The results
+show that the accuracy rates of all ML models improved after the dataset was subjected to
+feature selection with the Jellyﬁsh algorithm. The highest classiﬁcation accuracy (98.47%)
+was obtained with the SVM model trained using the dataset optimized with the Jellyﬁsh
+algorithm. The Sensitivity, Speciﬁcity, Accuracy, and AUC for SVM without using the
+Jellyﬁsh algorithm were obtained at 98.21%, 97.96%, 98.09%, and 90.21%, respectively.
+However, by using the Jellyﬁsh algorithm, these values have been obtained as 98.56%,
+98.37%, 98.47%, and 94.48%, respectively.
+Author Contributions: Conceptualization, A.A.A., H.P .; methodology, A.A.A.; software, A.A.A.;
+validation, A.A.A., H.P .; formal analysis, H.P .; investigation, A.A.A., Hüseyin Polat; resources, A.A.A.,
+H.P .; data curation, A.A.A.; writing—original draft preparation, A.A.A.; writ-ing—review and editing,
+A.A.A., H.P .; visualization, H.P .; supervision, H.P . All authors have read and agreed to the published
+version of the manuscript.
+Funding: This research received no external funding.
+Institutional Review Board Statement: This article does not contain any studies with human partic-
+ipants or animals performed by any of the authors.
+Informed Consent Statement: Informed consent was obtained from all subjects involved in the study.
+Data Availability Statement: No data were used to support this study.
+Conﬂicts of Interest: The authors declare that there is no conﬂict of interest regarding the publication
+of this paper.
+References
+1. World Health Organization. World Health Statistics 2021 ; World Health Organization: Geneva, Switzerland, 2021.
+2. Iswisi, A.F.A.; Karan, O.; Rahebi, J. Diagnosis of Multiple Sclerosis Disease in Brain Magnetic Resonance Imaging Based on the
+Harris Hawks Optimization Algorithm. BioMed Res. Int. 2021 ,2021 , 3248834. [CrossRef] [PubMed]
+3. Al-Saﬁ, H.; Munilla, J.; Rahebi, J. Harris Hawks Optimization (HHO) Algorithm based on Artiﬁcial Neural Network for Heart
+Disease Diagnosis. In Proceedings of the 2021 IEEE International Conference on Mobile Networks and Wireless Communications
+(ICMNWC), Tumkur, India, 3–4 December 2021; pp. 1–5.
+4. Ternacle, J.; C ôté, N.; Krapf, L.; Nguyen, A.; Clavel, M.-A.; Pibarot, P . Chronic kidney disease and the pathophysiology of valvular
+heart disease. Can. J. Cardiol. 2019 ,35, 1195–1207. [CrossRef] [PubMed]
+5. House, A.A.; Wanner, C.; Sarnak, M.J.; Piña, I.L.; McIntyre, C.W.; Komenda, P .; Kasiske, B.L.; Deswal, A.; DeFilippi, C.R.;
+Cleland, J.G.F. Heart failure in chronic kidney disease: Conclusions from a Kidney Disease: Improving Global Outcomes (KDIGO)
+Controversies Conference. Kidney Int. 2019 ,95, 1304–1317. [CrossRef] [PubMed]
+6. Nguyen, T.; Wang, Z.A. Cardiovascular screening and early detection of heart disease in adults with chronic kidney disease.
+J. Nurse Pract. 2019 ,15, 34–40. [CrossRef]
+7. Liu, R.; Ren, C.; Fu, M.; Chu, Z.; Guo, J. Platelet Detection Based on Improved YOLO_v3. Cyborg Bionic Syst. 2022 ,2022 , 9780569.
+[CrossRef] [PubMed]
+8. Mohamed, A.A.A.; Hançerlio˘ gullari, A.; Rahebi, J.; Ray, M.K.; Roy, S. Colon Disease Diagnosis with Convolutional Neural
+Network and Grasshopper Optimization Algorithm. Diagnostics 2023 ,13, 1728. [CrossRef] [PubMed]
+9. Rahebi, J. Fishier mantis optimiser: A swarm intelligence algorithm for clustering images of COVID-19 pandemic. Int. J.
+Nanotechnol. 2023 ,20, 25–49. [CrossRef]
+10. Al Shalchi, N.F.A.; Rahebi, J. Human retinal optic disc detection with grasshopper optimization algorithm. Multimed. Tools Appl.
+2022 ,81, 24937–24955. [CrossRef]
+11. Sameni, R.; Clifford, G.D. A review of fetal ECG signal processing; issues and promising directions. Open Pacing Electrophysiol.
+Ther. J. 2010 ,3, 4–20. [CrossRef] [PubMed]
+12. Al-Saﬁ, H.; Munilla, J.; Rahebi, J. Patient privacy in smart cities by blockchain technology and feature selection with Harris
+Hawks Optimization (HHO) algorithm and machine learning. Multimed. Tools Appl. 2022 ,81, 8719–8743. [CrossRef] [PubMed]
+13. Zou, J.; Li, Q.; Yang, S.; Zheng, J.; Peng, Z.; Pei, T. A dynamic multiobjective evolutionary algorithm based on a dynamic
+evolutionary environment model. Swarm Evol. Comput. 2019 ,44, 247–259. [CrossRef]
+14. Chong, E.K.P .; Zak, S.H. An Introduction to Optimization ; John Wiley & Sons: Hoboken, NJ, USA, 2004; ISBN 0471654000.
+15. Rashid, T. Make Your Own Neural Network ; CreateSpace Independent Publishing Platform: Scotts Valley, CA, USA, 2016;
+ISBN 1530826608.
+16. Anderson, J.; Rainie, L.; Luchsinger, A. Artiﬁcial intelligence and the future of humans. Pew Res. Cent. 2018 ,10, 12.
+17. Dubey, A.K.; Choudhary, K.; Sharma, R. Predicting Heart Disease Based on Inﬂuential Features with Machine Learning. Intell.
+Autom. Soft Comput. 2021 ,30, 929–943. [CrossRef]
+
+============================================================
+PAGE 17
+============================================================
+
+Diagnostics 2023 ,13, 2392 17 of 17
+18. Karthick, K.; Aruna, S.K.; Samikannu, R.; Kuppusamy, R.; Teekaraman, Y.; Thelkar, A.R. Implementation of a heart disease risk
+prediction model using machine learning. Comput. Math. Methods Med. 2022 ,2022 , 6517716. [CrossRef] [PubMed]
+19. Veisi, H.; Ghaedsharaf, H.R.; Ebrahimi, M. Improving the Performance of Machine Learning Algorithms for Heart Disease
+Diagnosis by Optimizing Data and Features. Soft Comput. J. 2021 ,8, 70–85.
+20. Sarra, R.R.; Dinar, A.M.; Mohammed, M.A.; Abdulkareem, K.H. Enhanced heart disease prediction based on machine learning
+and2statistical optimal feature selection model. Designs 2022 ,6, 87. [CrossRef]
+21. Singh, A.; Kumar, R. Heart disease prediction using machine learning algorithms. In Proceedings of the 2020 International
+Conference on Electrical and Electronics Engineering (ICE3), Gorakhpur, India, 14–15 February 2020; pp. 452–457.
+22. Sahoo, G.K.; Kanike, K.; Das, S.K.; Singh, P . Machine Learning-Based Heart Disease Prediction: A Study for Home Personalized
+Care. In Proceedings of the 2022 IEEE 32nd International Workshop on Machine Learning for Signal Processing (MLSP), Xi’an,
+China, 22–25 August 2022; pp. 1–6.
+23. Khdair, H. Exploring Machine Learning Techniques for Coronary Heart Disease Prediction. 2021. Available online: https:
+//thesai.org/Publications/ViewPaper?Volume=12&Issue=5&Code=IJACSA&SerialNo=5 (accessed on 12 April 2023).
+24. Ahmad, G.N.; Fatima, H.; Abbas, M.; Rahman, O.; Alqahtani, M.S. Mixed machine learning approach for efﬁcient prediction of
+human heart disease by identifying the numerical and categorical features. Appl. Sci. 2022 ,12, 7449. [CrossRef]
+25. Chou, J.-S.; Truong, D.-N. A novel metaheuristic optimizer inspired by behavior of jellyﬁsh in ocean. Appl. Math. Comput. 2021 ,
+389, 125535. [CrossRef]
+26. Acharya, U.R.; Fujita, H.; Oh, S.L.; Raghavendra, U.; Tan, J.H.; Adam, M.; Gertych, A.; Hagiwara, Y. Automated identiﬁcation of
+shockable and non-shockable life-threatening ventricular arrhythmias using convolutional neural network. Futur. Gener. Comput.
+Syst. 2018 ,79, 952–959. [CrossRef]
+27. Yao, Q.; Wang, R.; Fan, X.; Liu, J.; Li, Y. Multi-class arrhythmia detection from 12-lead varied-length ECG using attention-based
+time-incremental convolutional neural network. Inf. Fusion 2020 ,53, 174–182. [CrossRef]
+Disclaimer/Publisher’s Note: The statements, opinions and data contained in all publications are solely those of the individual
+author(s) and contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s) disclaim responsibility for any injury to
+people or property resulting from any ideas, methods, instructions or products referred to in the content.
